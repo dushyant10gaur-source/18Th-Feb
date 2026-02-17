@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Matter 💖</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffd1dc,#ff9ebc,#ffb6c1);
+  padding:110px 15px 30px;
+}
+
+/* SONG CARD */
+.song-card{
+  position:fixed;
+  top:12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  max-width:400px;
+  background:linear-gradient(135deg,#ff7eb3,#ff65a3);
+  border-radius:18px;
+  padding:12px;
+  display:flex;
+  gap:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+  z-index:100;
+}
+
+.song-img img{
+  width:70px;
+  height:70px;
+  border-radius:12px;
+  object-fit:cover;
+  flex-shrink:0;
+}
+
+.song-info{
+  color:white;
+  flex:1;
+  min-width:0;
+}
+
+.song-info h2{
+  margin:0;
+  font-size:clamp(14px,3vw,18px);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.song-info p{
+  margin:4px 0 8px;
+  font-size:clamp(11px,2.5vw,13px);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.song-info button{
+  background:#fff;
+  color:#ff4f9a;
+  border:none;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:clamp(11px,2.5vw,13px);
+  font-weight:600;
+  cursor:pointer;
+  transition:0.2s ease;
+}
+
+.song-info button:active{
+  transform:scale(0.95);
+}
+
+/* WRAPPER */
+.wrapper{
+  max-width:900px;
+  margin:0 auto;
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(12px);
+  border-radius:24px;
+  padding:clamp(25px,5vw,35px) clamp(18px,4vw,25px);
+  color:white;
+  box-shadow:0 30px 70px rgba(0,0,0,0.25);
+}
+
+/* TITLE */
+.title{
+  text-align:center;
+  margin-bottom:clamp(25px,5vw,35px);
+}
+
+.title h1{
+  margin:0;
+  font-size:clamp(24px,6vw,32px);
+  line-height:1.2;
+}
+
+.title p{
+  margin-top:clamp(6px,2vw,8px);
+  font-size:clamp(12px,3vw,15px);
+  opacity:0.95;
+}
+
+/* TEXT BLOCK */
+.block{
+  background:rgba(255,255,255,0.12);
+  border-radius:14px;
+  padding:clamp(14px,3.5vw,20px);
+  margin-bottom:clamp(18px,4vw,25px);
+  line-height:1.8;
+  font-size:clamp(13px,3.5vw,15px);
+  opacity:0;
+  transform:translateY(30px);
+  transition:all 0.8s ease;
+}
+
+.block.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  margin-top:clamp(25px,5vw,35px);
+  font-size:clamp(12px,3vw,14px);
+  opacity:0.9;
+}
+
+.page6-btn{
+  display:block;
+  text-align:center;
+  margin:clamp(20px,5vw,30px) auto 20px;
+  padding:clamp(10px,2.5vw,12px) clamp(24px,5vw,28px);
+  background:#fff;
+  color:#ff4f9a;
+  text-decoration:none;
+  border-radius:25px;
+  font-weight:600;
+  transition:0.3s ease;
+  max-width:300px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.page6-btn:active{
+  transform:scale(0.95);
+}
+
+@media (max-width:480px){
+  body{
+    padding:100px 12px 25px;
+  }
+}
+
+@media (max-width:360px){
+  body{
+    padding:90px 10px 20px;
+  }
+}
+
+/* PAGE 6 BUTTON */
+.page6-btn{
+  position:fixed;
+  bottom:25px;
+  right:20px;
+  background:linear-gradient(135deg,#ff4f9a,#ff77b7);
+  color:white;
+  text-decoration:none;
+  padding:14px 22px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:600;
+  box-shadow:0 15px 35px rgba(255,79,154,0.45);
+  animation:floatBtn 2.5s ease-in-out infinite;
+  z-index:20;
+}
+
+@keyframes floatBtn{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+  100%{transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SONG -->
+<div class="song-card">
+  <div class="song-img">
+    <img src="assets/images/kinna sona.png">
+  </div>
+  <div class="song-info">
+    <h2>Kinna Sona</h2>
+    <p>Yeh page sirf aapki value ke liye 💕</p>
+    <button onclick="toggleMusic()" id="musicBtn">▶ Play</button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="assets/music/kinna sona.mp3" type="audio/mp3">
+</audio>
+
+<div class="wrapper">
+
+  <div class="title">
+    <h1>Aap Kyun Special Ho 💖</h1>
+    <p>Yeh pyaar se zyada, izzat ka page hai 🌸</p>
+  </div>
+
+  <div class="block">
+    Aap sirf meri girlfriend nahi ho.  
+    Aap woh ho jisse baat karke dil halka ho jaata hai,  
+    aur jisse baat na ho toh kuch adhoora lagta hai.
+  </div>
+
+  <div class="block">
+    Aapki care loud nahi hoti,  
+    par hamesha mehsoos hoti hai.  
+    Aap meri zindagi mein shor nahi,  
+    aap meri shanti ho 🤍
+  </div>
+
+  <div class="block">
+    Mujhe achha lagta hai ki aap apni baaton mein sach rakhti ho,  
+    apni feelings mein clarity rakhti ho,  
+    aur har cheez ko dil se karti ho.
+  </div>
+
+  <div class="block">
+  Aap shayad kabhi notice na karo,
+  par aapne mujhe better insaan banaya hai.
+  Dheere-dheere, bina force ke 🤍
+</div>
+
+<div class="block">
+  Main pehle cigarette peeta tha,
+  par aapki ek simple si baat ne mujhe rok diya.
+  Aapne mujhe change hone ko nahi kaha,
+  bas meri parwah ki… aur wahi kaafi tha 🌸
+</div>
+
+<div class="block">
+  Aapne meri over-speeding kam karwa di,
+  kyunki aap chahti ho main safe rahoon.
+  Us din samajh aaya,
+  aap sirf pyaar nahi karti,
+  aap care karti ho 💖
+</div>
+
+<div class="block">
+  Aur jab aap kehti ho ki
+  mujhe unnecessary fighting aur negative cheezon se door rehna chahiye,
+  toh mujhe bura nahi lagta.
+  Mujhe safe aur secure feel hota hai,
+  kyunki aap chahti ho main mental peace mein rahoon 🤍
+</div>
+
+
+<div class="block">
+  Yeh cheezein chhoti lag sakti hain,
+  par mere liye yeh sabse badi baat hai —
+  aap mujhe behtar dekhna chahti ho,
+  badla hua nahi 🌸
+</div>
+
+  <div class="block">
+    Aapne mujhe sirf pyaar nahi diya,  
+    aapne mujhe samajhna sikhaya.  
+    Bina judge kiye, bina pressure ke.
+  </div>
+
+  <div class="block">
+    Main aapko isliye nahi choose karta kyunki aap perfect ho,  
+    main aapko isliye choose karta hoon  
+    kyunki aap real ho 🌸
+  </div>
+
+  <div class="block">
+    Agar zindagi kabhi tough ho jaaye,  
+    toh mujhe pata hai aap mere saath khadi rahogi,  
+    shor machaane ke liye nahi,  
+    bas saath dene ke liye 🤍
+  </div>
+
+  <div class="footer">
+    Isliye main aapko choose karta hoon…  
+    aaj bhi, kal bhi, har roz 💖  
+    <br><br>
+    Dushyant — hamesha aapka
+  </div>
+
+</div>
+
+<a href="page6.html" class="page6-btn">
+  The Last Page 💝
+</a>
+
+<script>
+/* MUSIC */
+const music=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+    musicBtn.innerText="⏸ Pause";
+  }else{
+    music.pause();
+    musicBtn.innerText="▶ Play";
+  }
+}
+
+/* FADE IN BLOCKS */
+const blocks=document.querySelectorAll('.block');
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.2});
+
+blocks.forEach(block=>observer.observe(block));
+</script>
+
+</body>
+</html>

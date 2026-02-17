@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story 💖</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffd1dc,#ff9ebc,#ffb6c1);
+  padding:110px 15px 30px;
+  color:white;
+}
+
+/* SONG CARD */
+.song-card{
+  position:fixed;
+  top:12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  max-width:400px;
+  background:linear-gradient(135deg,#ff7eb3,#ff65a3);
+  border-radius:18px;
+  padding:12px;
+  display:flex;
+  gap:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+  z-index:100;
+}
+
+.song-img img{
+  width:70px;
+  height:70px;
+  border-radius:12px;
+  object-fit:cover;
+  flex-shrink:0;
+}
+
+.song-info{
+  color:white;
+  flex:1;
+  min-width:0;
+}
+
+.song-info h2{
+  margin:0;
+  font-size:clamp(14px,3vw,18px);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.song-info p{
+  margin:4px 0 8px;
+  font-size:clamp(11px,2.5vw,13px);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.song-info button{
+  background:#fff;
+  color:#ff4f9a;
+  border:none;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:clamp(11px,2.5vw,13px);
+  font-weight:600;
+  cursor:pointer;
+  transition:0.2s ease;
+}
+
+.song-info button:active{
+  transform:scale(0.95);
+}
+
+/* WRAPPER */
+.wrapper{
+  max-width:900px;
+  margin:0 auto;
+  background:rgba(255,255,255,0.22);
+  backdrop-filter:blur(14px);
+  border-radius:26px;
+  padding:clamp(25px,5vw,35px) clamp(18px,4vw,25px);
+  box-shadow:0 35px 80px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.title{
+  text-align:center;
+  margin-bottom:clamp(25px,5vw,35px);
+}
+
+.title h1{
+  margin:0;
+  font-size:clamp(24px,6vw,32px);
+  line-height:1.2;
+}
+
+.title p{
+  margin-top:clamp(6px,2vw,10px);
+  font-size:clamp(12px,3vw,15px);
+  opacity:0.95;
+}
+
+/* STORY BLOCK */
+.block{
+  background:rgba(255,255,255,0.25);
+  border-radius:22px;
+  padding:22px;
+  margin-bottom:28px;
+  font-size:16px;
+  line-height:1.9;
+  opacity:0;
+  transform:translateY(25px);
+  transition:all .9s ease;
+}
+
+.block.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* NAV BUTTONS */
+.nav{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:15px;
+  margin-top:30px;
+}
+
+.nav a{
+  text-decoration:none;
+  background:linear-gradient(135deg,#ff4f9a,#ff77b7);
+  color:white;
+  padding:14px 10px;
+  border-radius:25px;
+  text-align:center;
+  font-size:14px;
+  font-weight:600;
+  box-shadow:0 15px 35px rgba(255,79,154,0.45);
+  transition:.3s;
+}
+
+.nav a:hover{
+  transform:scale(1.05);
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  margin-top:40px;
+  font-size:15px;
+  opacity:0.95;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SONG -->
+<div class="song-card">
+  <div class="song-img">
+    <img src="assets/images/udaarian.png">
+  </div>
+  <div class="song-info">
+    <h2>Udaarian</h2>
+    <p>From first page to last… same feeling 💕</p>
+    <button onclick="toggleMusic()" id="musicBtn">▶ Play</button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="assets/music/udaarian.mp3" type="audio/mp3">
+</audio>
+
+<div class="wrapper">
+
+  <div class="title">
+    <h1>Our Whole Story 💖</h1>
+    <p>Yeh sirf website nahi… yeh hum hain 🌸</p>
+  </div>
+
+  <div class="block">
+    Yeh journey ek surprise se shuru hui,
+    jahan sirf ek gaana aur ek smile thi.
+    Shayad usi pal se dil ne decide kar liya tha 🤍
+  </div>
+
+  <div class="block">
+    Phir words aaye,
+    emotions aaye,
+    aur woh baatein jo sirf hum samajhte hain.
+    Distance ke bawajood bhi 💫
+  </div>
+
+  <div class="block">
+    Chats, hasi, thodi sharam,
+    aur woh moments jo screenshot ban gaye —
+    kyunki kuch cheezein bhoolne ke liye nahi hoti 💗
+  </div>
+
+  <div class="block">
+    Shayari sirf likhne ke liye nahi thi,
+    woh har us feeling ka naam thi
+    jo kehna mushkil tha 🌸
+  </div>
+
+  <div class="block">
+    Aur yeh sab ke beech,
+    aapne mujhe better banaya —
+    bina bole, bina force ke,
+    bas apni care se 🤍
+  </div>
+
+  <div class="block">
+    Yeh website yahin khatam hoti hai,
+    par jo hum hain…
+    woh yahin se aage shuru hota hai 💖
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="nav">
+    <a href="index.html">Page 1 💝</a>
+    <a href="page2.html">Page 2 💌</a>
+    <a href="page3.html">Page 3 📸</a>
+    <a href="page4.html">Page 4 ✍️</a>
+    <a href="page5.html">Page 5 🌸</a>
+    <a href="page7.html">Lasttt Onee 🤍</a>
+  </div>
+
+  <div class="footer">
+    Happy Birthday meri jaan 🤍  
+    <br>
+    Dushyant — hamesha aapka 💖
+  </div>
+
+</div>
+
+<script>
+/* MUSIC */
+const music=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+    musicBtn.innerText="⏸ Pause";
+  }else{
+    music.pause();
+    musicBtn.innerText="▶ Play";
+  }
+}
+
+/* FADE IN */
+const blocks=document.querySelectorAll('.block');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.2});
+blocks.forEach(block=>observer.observe(block));
+</script>
+
+</body>
+</html>

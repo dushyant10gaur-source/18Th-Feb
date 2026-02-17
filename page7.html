@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One More Thing 🤍</title>
+
+<style>
+*{box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffd1dc,#ffb6c1,#ffc0cb);
+  padding:120px 15px 50px;
+  color:white;
+}
+
+/* CARD */
+.card{
+  max-width:900px;
+  margin:auto;
+  background:rgba(255,255,255,0.22);
+  backdrop-filter:blur(14px);
+  border-radius:30px;
+  padding:35px 25px;
+  box-shadow:0 35px 80px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.title{text-align:center;margin-bottom:25px;}
+.title h1{margin:0;font-size:30px;}
+
+.msg{
+  font-size:16px;
+  line-height:1.9;
+  margin-bottom:18px;
+}
+
+/* MORE BUTTON */
+.more-btn{
+  display:block;
+  margin:25px auto 10px;
+  background:linear-gradient(135deg,#ff4f9a,#ff77b7);
+  border:none;
+  color:white;
+  padding:14px 26px;
+  border-radius:28px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 15px 35px rgba(255,79,154,0.45);
+}
+
+/* HIDDEN MORE */
+.more{
+  display:none;
+  margin-top:25px;
+  animation:fade .6s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* SONG CARD */
+.song-card{
+  position:fixed;
+  top:12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  max-width:400px;
+  background:linear-gradient(135deg,#ffb6c1,#ff8fab);
+  border-radius:18px;
+  padding:12px;
+  display:flex;
+  gap:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+  z-index:100;
+  animation:slideDown 0.6s ease;
+}
+
+.song-img img{
+  width:70px;
+  height:70px;
+  border-radius:12px;
+  object-fit:cover;
+  flex-shrink:0;
+  transition:0.3s ease;
+}
+
+.song-img img:hover{
+  transform:scale(1.05);
+}
+
+.song-info{
+  color:white;
+  flex:1;
+  min-width:0;
+}
+
+.song-info h2{
+  margin:0;
+  font-size:clamp(14px,3vw,18px);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.song-info p{
+  margin:4px 0 8px;
+  font-size:clamp(11px,2.5vw,13px);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.song-info button{
+  background:#ff5fa2;
+  border:none;
+  padding:6px 14px;
+  border-radius:20px;
+  color:white;
+  font-size:clamp(11px,2.5vw,13px);
+  font-weight:600;
+  cursor:pointer;
+  transition:0.2s ease;
+}
+
+.song-info button:active{
+  transform:scale(0.95);
+}
+
+@keyframes slideDown{
+  from{opacity:0;transform:translateX(-50%) translateY(-20px)}
+  to{opacity:1;transform:translateX(-50%) translateY(0)}
+}
+
+/* ANIMATIONS */
+.card{
+  animation:cardEntry 0.8s ease 0.2s both;
+}
+
+.title{
+  animation:titleBounce 0.8s ease;
+}
+
+.msg{
+  animation:msgSlide 0.8s ease backwards;
+}
+
+.msg:nth-child(3){animation-delay:0.2s;}
+.msg:nth-child(4){animation-delay:0.4s;}
+.msg:nth-child(5){animation-delay:0.6s;}
+.msg:nth-child(6){animation-delay:0.8s;}
+
+.more-btn{
+  animation:buttonPulse 1s ease-in-out;
+  transition:0.3s ease;
+}
+
+.more-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 20px 45px rgba(255,79,154,0.55);
+}
+
+.gallery img{
+  animation:imageFloat 3s ease-in-out infinite;
+  transition:0.3s ease;
+}
+
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+.gallery img:nth-child(1){animation-delay:0s;}
+.gallery img:nth-child(2){animation-delay:0.3s;}
+.gallery img:nth-child(3){animation-delay:0.6s;}
+
+video{
+  animation:videoEntry 0.8s ease 1.5s both;
+  transition:0.3s ease;
+}
+
+video:hover{
+  box-shadow:0 20px 50px rgba(0,0,0,0.35);
+}
+
+.footer{
+  animation:fadeIn 1s ease 2s both;
+}
+
+@keyframes cardEntry{
+  from{opacity:0;transform:scale(0.95)}
+  to{opacity:1;transform:scale(1)}
+}
+
+@keyframes titleBounce{
+  0%{opacity:0;transform:translateY(-20px)}
+  50%{transform:translateY(-10px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+
+@keyframes msgSlide{
+  from{opacity:0;transform:translateX(-30px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+@keyframes buttonPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+
+@keyframes imageFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+@keyframes videoEntry{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:16px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* VIDEO */
+video{
+  width:100%;
+  border-radius:16px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* HIGHLIGHT MESSAGE */
+.highlight{
+  background:linear-gradient(135deg,rgba(255,79,154,0.4),rgba(255,119,183,0.4));
+  padding:18px 20px;
+  border-radius:16px;
+  border-left:4px solid #ff4f9a;
+  font-weight:600;
+  font-size:17px;
+  margin:25px 0;
+  box-shadow:0 10px 30px rgba(255,79,154,0.3);
+  animation:highlightGlow 2s ease-in-out infinite;
+}
+
+@keyframes highlightGlow{
+  0%,100%{box-shadow:0 10px 30px rgba(255,79,154,0.3)}
+  50%{box-shadow:0 15px 40px rgba(255,79,154,0.5)}
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  margin-top:30px;
+  font-size:15px;
+}
+
+/* CURSOR */
+.cursor{
+  display:inline-block;
+  width:2px;
+  background:white;
+  animation:blink 1s infinite;
+  margin-left:4px;
+}
+
+@keyframes blink{
+  0%,50%,100%{opacity:1;}
+  25%,75%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SONG CARD -->
+<div class="song-card">
+  <div class="song-img">
+    <img src="assets/images/ishqwalalove.png">
+  </div>
+  <div class="song-info">
+    <h2>Ishq Wala Love</h2>
+    <p>💗💐🫶</p>
+    <button id="musicBtn" onclick="toggleMusic()">▶ Play</button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="assets/music/ishqwalalove.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+
+  <div class="title">
+    <h1>Yeh Last Page Hai 🤍</h1>
+  </div>
+
+  <div class="msg" id="typewriter"></div><span class="cursor"></span>
+
+  <!-- MORE BUTTON -->
+  <button class="more-btn" onclick="toggleMore()">
+    Tap on More 💝
+  </button>
+
+  <!-- MORE CONTENT -->
+  <div class="more" id="moreBox">
+
+    <div class="gallery">
+      <img src="assets/images/9.jpeg">
+      <img src="assets/images/10.jpeg">
+      <img src="assets/images/11.jpeg">
+    </div>
+
+    <div class="msg highlight">
+      Pighal jata hun aapki yah sari harkatein dekhkar 😭🤍
+    </div>
+
+    <video controls>
+      <source src="assets/video/special.mp4" type="video/mp4">
+    </video>
+
+  </div>
+
+  <div class="footer">
+    Jab aap free ho jao,
+    chat par aa jana — main wait kar raha hoon 🤍  
+    <br><br>
+    Dushyant — hamesha aapka 💖
+  </div>
+
+</div>
+
+<script>
+function toggleMore(){
+  const box = document.getElementById("moreBox");
+  box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+/* MUSIC */
+const music=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+    musicBtn.innerText="⏸ Pause";
+  }else{
+    music.pause();
+    musicBtn.innerText="▶ Play";
+  }
+}
+
+/* TYPEWRITER */
+const text = `Yeh last page hai…  
+par mera pyaar nahi ☺️🤍
+
+Mujhe pata hai aapne pehle hi bataya tha
+ki ek mahine tak properly baat nahi hogi.
+Kabhi 10–15 minute mil jaayein
+toh woh bhi mere liye bahut hoga —
+sirf aapki khabar poochhne ke liye 💌
+
+Aaj last din hai,
+aur aaj raat 4:00 baje se
+aap baat karna band kar doge —
+koi baat nahi.
+Dil ko samjha diya hai maine 🙂
+
+Aapke Ramzan,roze, aur namaz ka waqt hoga —
+shayad main sab detail na samajh paun,
+par itna zaroor jaanta hoon
+ki yeh bahut paak aur zaroori hota hai 🙏
+
+Aap apna dharm,
+apne rules,
+apni ibadat —
+sab dil se follow karna.
+Main beech mein kuch nahi bolunga,
+aur na hi rokunga,
+kyunki main har religion ki respect karta hoon 🤍
+
+Sab apni jagah sahi hota hai —
+aur pyaar bhi apni jagah rehta hai.
+
+Toh theek hai,
+ek mahina baad
+phir se acche se baatein karenge 😄❤️
+
+Bas ek chhoti si request —
+kabhi time mile,
+toh itna bata dena
+ki aap theek ho.
+Mere liye wahi kaafi hai 💗
+
+Main yahin hoon —  
+hamesha Apka 🫶😙`;
+
+let i=0;
+const speed=32;
+const typewriterDiv=document.getElementById("typewriter");
+
+function typeWriter(){
+  if(i<text.length){
+    typewriterDiv.innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeWriter,speed);
+  }
+}
+typeWriter();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Abeeha 💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffd1dc, #ff9ebc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 100px 15px 20px;
+}
+
+/* SONG CARD */
+.song-card {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 400px;
+  background: linear-gradient(135deg, #ffb6c1, #ff8fab);
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  z-index: 100;
+}
+
+.song-img img {
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.song-info {
+  color: white;
+  flex: 1;
+  min-width: 0;
+}
+
+.song-info h2 {
+  margin: 0;
+  font-size: clamp(14px, 3vw, 18px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-info p {
+  margin: 4px 0 8px;
+  font-size: clamp(11px, 2.5vw, 13px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-info button {
+  background: #ff5fa2;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: white;
+  font-size: clamp(11px, 2.5vw, 13px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.song-info button:active {
+  transform: scale(0.95);
+}
+
+/* MAIN */
+.container {
+  text-align: center;
+  color: white;
+  padding: 0 15px;
+}
+
+h1 {
+  margin: 0 0 25px;
+  font-size: clamp(28px, 8vw, 40px);
+  line-height: 1.2;
+}
+
+/* SURPRISE BUTTON */
+#surpriseBtn {
+  padding: 12px 28px;
+  font-size: clamp(14px, 4vw, 16px);
+  border: none;
+  border-radius: 30px;
+  background: #fff;
+  color: #e75480;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+#surpriseBtn:active {
+  transform: scale(0.95);
+}
+
+/* PASSWORD */
+.password-box {
+  margin-top: 20px;
+}
+
+.password-box input {
+  padding: 11px 15px;
+  width: 100%;
+  max-width: 240px;
+  border-radius: 18px;
+  border: none;
+  outline: none;
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.password-box button {
+  padding: 10px 22px;
+  border-radius: 18px;
+  border: none;
+  background: #fff;
+  color: #e75480;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: clamp(12px, 3vw, 14px);
+  transition: 0.2s ease;
+}
+
+.password-box button:active {
+  transform: scale(0.95);
+}
+
+.hint {
+  font-size: clamp(11px, 2.5vw, 13px);
+  margin: 8px 0;
+}
+
+.hidden {
+  display: none;
+}
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 480px) {
+  body {
+    padding: 90px 10px 15px;
+  }
+  
+  .song-card {
+    top: 8px;
+    width: 95%;
+    padding: 10px;
+    gap: 10px;
+  }
+  
+  .song-img img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  
+  #surpriseBtn {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 85px 8px 12px;
+  }
+  
+  .song-card {
+    top: 6px;
+    gap: 8px;
+  }
+  
+  .song-img img {
+    width: 55px;
+    height: 55px;
+  }
+  
+  h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SONG CARD -->
+<div class="song-card">
+  <div class="song-img">
+    <img src="assets/images/Dill to bacha hai ji.png" alt="song cover">
+  </div>
+  <div class="song-info">
+    <h2>Dil To Bacha Hai Ji</h2>
+    <p>Press play to start this song for you 💖</p>
+    <button id="musicControl" onclick="toggleMusic()">▶ Play</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <h1>Hey Abeeha 💕</h1>
+
+  <button id="surpriseBtn">I have something for you 💝</button>
+
+  <div class="password-box hidden" id="passwordBox">
+  <input type="password" id="password" placeholder="Enter password 💖">
+  <p class="hint">Hint: Ek Aisa word Jo Main bar bar bolata Hun 💕</p>
+  <button onclick="checkPassword()">Unlock 💌</button>
+</div>
+
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="assets/music/Dill to bacha hai ji .mp3" type="audio/mp3">
+</audio>
+
+<script>
+const btn = document.getElementById("surpriseBtn");
+const passwordBox = document.getElementById("passwordBox");
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicControl");
+
+let tapCount = 0;
+
+/* TEXTS FOR 3 TAPS */
+const buttonTexts = [
+  "I have something for you 💝",
+  "UMMMM... 1 bar or 😌",
+  "yee loo 😙"
+];
+
+/* BUTTON LOGIC */
+btn.addEventListener("click", () => {
+  tapCount++;
+
+  if (tapCount <= 3) {
+    btn.innerText = buttonTexts[tapCount - 1];
+  }
+
+  if (tapCount < 3) {
+    const x = Math.random() * 80 - 40;
+    const y = Math.random() * 50 - 25;
+    btn.style.transform = `translate(${x}px, ${y}px) scale(1.05)`;
+  }
+
+  if (tapCount === 3) {
+    btn.style.transform = "scale(0.9)";
+    setTimeout(() => {
+      btn.classList.add("hidden");
+      passwordBox.classList.remove("hidden");
+    }, 400);
+  }
+});
+
+/* PASSWORD CHECK */
+function checkPassword() {
+  if (document.getElementById("password").value === "mari jaan") {
+    window.location.href = "page2.html";
+  } else {
+    alert("Wrong password Try again 😂😂");
+  }
+}
+
+/* MUSIC CONTROL */
+function toggleMusic() {
+  if (music.paused) {
+    music.play();
+    musicBtn.innerText = "⏸ Pause";
+  } else {
+    music.pause();
+    musicBtn.innerText = "▶ Play";
+  }
+}
+</script>
+
+</body>
+</html>
